@@ -19,6 +19,22 @@
 
 6. Now, go to your [PythonAnywhere Database manager][padbm], and add a password to your MySQL database.
 
+7. Once everything is set up, you should now see a few fields: the host name and the username. We also know our password. You can access this information by simply going to the Database tab.
+
+8. Now, create a new database. Note that all databases will start with `USERNAME$`, since that helps keep things organized for PythonAnywhere. Call this database `micsense` - and your resulting database will be `USERNAME$micsense`.
+
+9. Within your `SensorWebsite/MicSense` folder, create a new folder called instance. Then, within that folder, add a new file called config.py. Add the following lines to it:
+
+   ```python
+   # This should NEVER be uploaded to version control
+   # FULL_DATABASE_NAME - this should include your username, e.g. USERNAME$db_name
+   SQLALCHEMY_DATABASE_URI = "mysql+pymysql://USERNAME:PASSWORD@HOSTNAME/FULL_DATABASE_NAME"
+   ```
+
+10. Set your source code directory to ....
+
+11. Set your Virtualenv directory to....
+
 [sshkey]: https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#platform-linux
 [gh-addkey]: https://github.com/TerpDAC/MicrophoneControllerCode/settings/keys
 [padbm]: https://www.pythonanywhere.com/user/terpdacdev/databases/
